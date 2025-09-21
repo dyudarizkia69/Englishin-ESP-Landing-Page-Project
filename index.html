@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Englishin - Unlock Your Global Potential</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+
+    <style>
+        body {
+            @apply bg-white text-gray-800 transition-colors duration-300;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* --- Gaya Kustom untuk Dark Mode "Deep Indigo" --- */
+        .dark body {
+            @apply bg-slate-900 text-slate-300;
+        }
+
+        .themed-card {
+            @apply bg-white rounded-2xl p-8 transition-all duration-300 border border-gray-200;
+            @apply dark:bg-slate-800 dark:border-slate-700;
+        }
+        .themed-card:hover {
+            @apply transform -translate-y-1 scale-[1.02] shadow-xl;
+            @apply dark:shadow-lg dark:shadow-black/20 dark:border-indigo-500;
+        }
+        
+        /* --- Gaya untuk Hero Image Grid --- */
+        #hero-image-grid img {
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* --- Slider & Lainnya --- */
+        .slider-container { position: relative; overflow: hidden; border-radius: 1.5rem; }
+        .slider-track { display: flex; transition: transform 0.5s ease-in-out; }
+        .slider-slide { min-width: 100%; box-sizing: border-box; }
+        .slider-button { @apply absolute top-1/2 -translate-y-1/2 bg-white/20 dark:bg-black/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/40 dark:hover:bg-black/40 transition disabled:opacity-50; }
+        .slider-dots { @apply absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2; }
+        .slider-dot { @apply w-3 h-3 bg-white/40 rounded-full cursor-pointer transition; }
+        .slider-dot.active { @apply bg-white scale-110; }
+        .cta-button { @apply transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105; }
+        
+        /* --- Animasi Scroll --- */
+        .animate-on-scroll { opacity: 0; transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in-up { transform: translateY(30px); }
+        .is-visible { opacity: 1; transform: none; }
+
+        /* --- Gaya untuk AI Generator --- */
+        #ai-result div { @apply border-l-4 border-indigo-500 dark:border-indigo-400 pl-4 py-2; }
+        #ai-result ul { @apply list-disc list-inside space-y-2 mt-4; }
+        #ai-result li::marker { @apply text-indigo-500 dark:text-indigo-400; }
+    </style>
+</head>
+<body class="">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-200 dark:border-slate-700/50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold text-gray-900 dark:text-white">
+                Englishin<span class="text-indigo-500 dark:text-indigo-400">.</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#benefits" class="text-gray-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition font-medium">Benefits</a>
+                <a href="#programs" class="text-gray-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition font-medium">Programs</a>
+                <a href="#testimonials" class="text-gray-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition font-medium">Testimonials</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition">
+                    <svg id="theme-icon-sun" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="theme-icon-moon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+                 <a href="#bonus" class="hidden sm:inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2 rounded-lg transition cta-button">Start Learning</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION DENGAN VISUAL GRID -->
+        <section class="bg-white dark:bg-slate-900">
+            <div class="container mx-auto px-6 py-24 md:py-32">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <!-- Kolom Teks -->
+                    <div class="text-center md:text-left animate-on-scroll fade-in-up">
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6 text-gray-900 dark:text-white">Your Voice, Your World, Your Future.</h1>
+                        <p class="text-lg md:text-xl text-gray-600 dark:text-slate-300 max-w-xl mx-auto md:mx-0 mb-10">Go beyond textbooks. Master real-world English with expert native tutors and a global community. Confidence is just a conversation away.</p>
+                        <a href="#bonus" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-lg text-lg transition shadow-lg cta-button">
+                            Claim Your Free Trial
+                        </a>
+                    </div>
+                    <!-- Kolom Visual Grid -->
+                    <div class="animate-on-scroll fade-in-up" style="transition-delay: 200ms;">
+                        <div id="hero-image-grid" class="grid grid-cols-2 gap-4">
+                            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1740&auto=format&fit=crop" alt="Students collaborating" class="aspect-square w-full h-full object-cover rounded-xl lg:rounded-2xl shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1587&auto=format&fit=crop" alt="Team meeting" class="aspect-square w-full h-full object-cover rounded-xl lg:rounded-2xl shadow-lg md:mt-8">
+                            <img src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?q=80&w=1740&auto=format&fit=crop" alt="Online class" class="aspect-square w-full h-full object-cover rounded-xl lg:rounded-2xl shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop" alt="Confident person" class="aspect-square w-full h-full object-cover rounded-xl lg:rounded-2xl shadow-lg md:mt-8">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefit Section with Slider -->
+        <section id="benefits" class="py-24 bg-gray-100 dark:bg-slate-800">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-16 animate-on-scroll fade-in-up">
+                     <h2 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">The Englishin Advantage</h2>
+                     <p class="text-lg text-gray-600 dark:text-slate-400">An interactive and effective way to learn.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center animate-on-scroll fade-in-up">
+                    <div class="slider-container shadow-xl">
+                        <div class="slider-track">
+                            <div class="slider-slide"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1740&auto=format&fit=crop" class="w-full h-full object-cover" alt="Native tutor"></div>
+                            <div class="slider-slide"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1784&auto=format&fit=crop" class="w-full h-full object-cover" alt="Flexible Schedule"></div>
+                            <div class="slider-slide"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1740&auto=format&fit=crop" class="w-full h-full object-cover" alt="Real-world practice"></div>
+                            <div class="slider-slide"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1740&auto=format&fit=crop" class="w-full h-full object-cover" alt="Global community"></div>
+                        </div>
+                        <button id="prev-slide" class="slider-button left-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+                        <button id="next-slide" class="slider-button right-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+                        <div id="slider-dots-container" class="slider-dots"></div>
+                    </div>
+                    <div id="benefit-text-container" class="space-y-6 relative overflow-hidden h-64"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Programs -->
+        <section id="programs" class="py-24 bg-white dark:bg-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 animate-on-scroll fade-in-up">
+                     <h2 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">Find Your Perfect Program</h2>
+                     <p class="text-lg text-gray-600 dark:text-slate-400">Courses designed for your specific goals.</p>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                     <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 100ms;">
+                         <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop" class="w-full h-48 object-cover rounded-lg mb-6" alt="Business professionals">
+                         <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Business English</h3>
+                         <p class="text-gray-600 dark:text-slate-300 mb-4">Negotiate, present, and network with confidence in the corporate world.</p>
+                         <a href="#" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Explore Course →</a>
+                     </div>
+                     <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 200ms;">
+                         <img src="https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?q=80&w=1887&auto=format&fit=crop" class="w-full h-48 object-cover rounded-lg mb-6" alt="Tourist exploring">
+                         <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Conversational English</h3>
+                         <p class="text-gray-600 dark:text-slate-300 mb-4">Travel the world and connect with new cultures through fluent conversation.</p>
+                         <a href="#" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Explore Course →</a>
+                     </div>
+                     <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 300ms;">
+                         <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1740&auto=format&fit=crop" class="w-full h-48 object-cover rounded-lg mb-6" alt="Student studying for exams">
+                         <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">IELTS/TOEFL Prep</h3>
+                         <p class="text-gray-600 dark:text-slate-300 mb-4">Achieve the high scores you need for university and visa applications.</p>
+                         <a href="#" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Explore Course →</a>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- AI Learning Plan Generator -->
+        <section id="ai-generator" class="py-24 bg-gray-100 dark:bg-slate-800">
+            <div class="container mx-auto px-6">
+                <div class="themed-card max-w-4xl mx-auto animate-on-scroll fade-in-up">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">Get Your AI-Powered Learning Plan</h2>
+                        <p class="text-lg text-gray-600 dark:text-slate-400 mb-8">Not sure where to start? Describe your goal and let our AI create a sample plan for you in seconds!</p>
+                    </div>
+                    <div class="flex flex-col space-y-4">
+                        <textarea id="ai-prompt" rows="3" class="w-full p-4 rounded-lg border border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" placeholder="Example: 'I want to improve my English for business meetings and presentations.'"></textarea>
+                        <button id="generate-plan-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition cta-button w-full md:w-auto md:self-center">
+                           Generate My Plan
+                        </button>
+                    </div>
+                    <div id="ai-result-container" class="mt-8 min-h-[150px] p-6 bg-gray-100 dark:bg-slate-700/50 rounded-lg">
+                        <div id="ai-result" class="text-gray-700 dark:text-slate-300">
+                           Your personalized plan will appear here...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 bg-white dark:bg-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 animate-on-scroll fade-in-up">
+                    <h2 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">Success Stories from Our Global Community</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 100ms;">
+                        <p class="text-gray-700 dark:text-slate-300 italic mb-6">"Englishin didn't just teach me English; it gave me the confidence to lead my international team. A total career transformation."</p>
+                        <div class="flex items-center"><img src="https://i.pravatar.cc/48?u=alex" class="w-12 h-12 rounded-full mr-4 border-2 border-indigo-500" alt="Alex P."><div><p class="font-semibold text-gray-900 dark:text-white">Alex P.</p><p class="text-sm text-indigo-500 dark:text-indigo-400">Software Engineer Lead</p></div></div>
+                    </div>
+                     <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 200ms;">
+                        <p class="text-gray-700 dark:text-slate-300 italic mb-6">"The community is amazing! I've practiced with students from Brazil, Japan, and Germany. It feels like traveling from home."</p>
+                        <div class="flex items-center"><img src="https://i.pravatar.cc/48?u=maria" class="w-12 h-12 rounded-full mr-4 border-2 border-indigo-500" alt="Maria G."><div><p class="font-semibold text-gray-900 dark:text-white">Maria G.</p><p class="text-sm text-indigo-500 dark:text-indigo-400">Marketing Student</p></div></div>
+                    </div>
+                    <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 300ms;">
+                        <p class="text-gray-700 dark:text-slate-300 italic mb-6">"I passed my IELTS with a band score of 8.0! The exam strategies and personalized coaching were invaluable. Thank you!"</p>
+                        <div class="flex items-center"><img src="https://i.pravatar.cc/48?u=kenji" class="w-12 h-12 rounded-full mr-4 border-2 border-indigo-500" alt="Kenji T."><div><p class="font-semibold text-gray-900 dark:text-white">Kenji T.</p><p class="text-sm text-indigo-500 dark:text-indigo-400">Aspiring PhD Candidate</p></div></div>
+                    </div>
+                     <div class="themed-card animate-on-scroll fade-in-up" style="transition-delay: 400ms;">
+                        <p class="text-gray-700 dark:text-slate-300 italic mb-6">"As a complete beginner, I was nervous. But the tutors are so patient and the platform is easy to use. I can finally talk to my grandkids!"</p>
+                        <div class="flex items-center"><img src="https://i.pravatar.cc/48?u=susan" class="w-12 h-12 rounded-full mr-4 border-2 border-indigo-500" alt="Susan H."><div><p class="font-semibold text-gray-900 dark:text-white">Susan H.</p><p class="text-sm text-indigo-500 dark:text-indigo-400">Retired & World Traveler</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bonus & Closing Statement -->
+        <section id="bonus" class="py-24 bg-indigo-600">
+             <div class="container mx-auto px-6 text-center animate-on-scroll fade-in-up">
+                <h2 class="text-2xl font-bold uppercase tracking-widest text-indigo-300 mb-4">Limited Time Offer</h2>
+                <p class="text-4xl md:text-5xl font-extrabold text-white mb-6">Don't Miss Out. Your Future is Calling.</p>
+                <p class="text-lg text-indigo-200 max-w-3xl mx-auto mb-8">This exclusive offer for a <span class="font-bold text-white">Free Trial & Personalized Learning Plan</span> ends soon. Due to high demand, we can only accept a limited number of new students this month.</p>
+                <div id="countdown" class="flex justify-center space-x-4 md:space-x-8 my-10 text-white"></div>
+                <a href="#" class="bg-white hover:bg-gray-200 text-indigo-600 font-bold py-4 px-12 rounded-lg text-lg transition cta-button">
+                    Secure My Spot Now
+                </a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer id="contact" class="pt-16 pb-8 bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-6 text-center text-gray-600 dark:text-slate-400">
+             <a href="#" class="text-3xl font-extrabold text-gray-900 dark:text-white mb-6 inline-block">
+                Englishin<span class="text-indigo-500 dark:text-indigo-400">.</span>
+            </a>
+            <div class="flex justify-center items-center space-x-6 mb-4">
+                <a href="#" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition">Facebook</a>
+                <a href="#" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition">Instagram</a>
+            </div>
+            <!-- KONTAK WHATSAPP DIPINDAHKAN KE BAWAH -->
+            <div class="mb-8">
+                <p>Contact us on <a href="https://wa.me/6281380569377" target="_blank" class="font-semibold hover:text-indigo-500 dark:hover:text-indigo-400 underline">WhatsApp: 0813-8056-9377</a></p>
+            </div>
+            <p class="mb-8">&copy; 2025 Englishin. All Rights Reserved. Unlock Your World.</p>
+            
+            <!-- KREDIT DESAINER -->
+            <div class="text-sm text-gray-500 dark:text-slate-500">
+                <p class="font-semibold">Designed by:</p>
+                <p>Dilah Yuda Rizkia (2210631060073)</p>
+                <p>ESP 7A 2025/2026</p>
+                <p>Universitas Singaperbangsa Karawang</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // --- LOGIKA UNTUK HERO IMAGE GRID ---
+        const imageGrid = document.getElementById('hero-image-grid');
+        if(imageGrid) {
+            const images = imageGrid.getElementsByTagName('img');
+            const imageUrls = [
+                'https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1740&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1587&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1604328698692-f76ea9498e76?q=80&w=1740&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1587&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1740&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1740&auto=format&fit=crop'
+            ];
+            
+            setInterval(() => {
+                const imageIndexToChange = Math.floor(Math.random() * images.length);
+                const newImageUrl = imageUrls[Math.floor(Math.random() * imageUrls.length)];
+                
+                const currentImage = images[imageIndexToChange];
+
+                currentImage.style.opacity = 0;
+
+                setTimeout(() => {
+                    currentImage.src = newImageUrl;
+                    currentImage.style.opacity = 1;
+                }, 500); 
+                
+            }, 3000); 
+        }
+
+
+        // --- THEME TOGGLE LOGIC ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        };
+        const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(currentTheme);
+        themeToggleBtn.addEventListener('click', () => {
+            const newTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        // --- BENEFIT SLIDER LOGIC ---
+        const track = document.querySelector('.slider-track');
+        const benefitSlides = Array.from(track.children);
+        const nextButton = document.getElementById('next-slide');
+        const prevButton = document.getElementById('prev-slide');
+        const dotsContainer = document.getElementById('slider-dots-container');
+        const textContainer = document.getElementById('benefit-text-container');
+        const benefitsData = [
+            { title: "Learn from the Best", text: "Our certified native tutors are mentors dedicated to your growth. Receive one-on-one feedback and learn nuances you won't find anywhere else." },
+            { title: "Your Schedule, Your Pace", text: "Life is busy. We offer 24/7 flexible scheduling for online and in-person classes. Learn on your terms, without compromise." },
+            { title: "Practice in Real-World Scenarios", text: "Move beyond theory with interactive lessons that simulate real-life situations, from ordering coffee to leading business negotiations." },
+            { title: "Join a Global Community", text: "Connect and practice with motivated learners from over 100 countries. Build friendships and cultural understanding as you learn." }
+        ];
+        if (benefitSlides.length > 0) {
+            benefitsData.forEach((_, index) => {
+                const button = document.createElement('button');
+                button.classList.add('slider-dot');
+                if (index === 0) button.classList.add('active');
+                dotsContainer.appendChild(button);
+            });
+            const dots = Array.from(dotsContainer.children);
+            let currentIndex = 0;
+            let slideWidth = benefitSlides[0].getBoundingClientRect().width;
+            const setSlidePosition = () => { if (slideWidth > 0) track.style.transform = `translateX(-${slideWidth * currentIndex}px)`; };
+            const updateUI = (targetIndex) => {
+                currentIndex = targetIndex;
+                setSlidePosition();
+                dots.forEach((dot, index) => dot.classList.toggle('active', index === currentIndex));
+                const currentText = textContainer.querySelector('.benefit-text');
+                if (currentText) { currentText.style.opacity = '0'; currentText.style.transform = 'translateY(-10px)'; }
+                setTimeout(() => {
+                    textContainer.innerHTML = `<div class="benefit-text absolute inset-0 transition-all duration-300 ease-in-out" style="opacity: 0; transform: translateY(10px);"><h3 class="text-3xl font-bold mb-4 text-indigo-600 dark:text-indigo-400">${benefitsData[currentIndex].title}</h3><p class="text-lg text-gray-600 dark:text-slate-300">${benefitsData[currentIndex].text}</p></div>`;
+                    setTimeout(() => {
+                        const newText = textContainer.querySelector('.benefit-text');
+                        if (newText) {
+                            newText.style.opacity = '1';
+                            newText.style.transform = 'translateY(0)';
+                        }
+                    }, 50);
+                }, 200);
+                prevButton.disabled = currentIndex === 0;
+                nextButton.disabled = currentIndex === benefitSlides.length - 1;
+            };
+            nextButton.addEventListener('click', () => { if (currentIndex < benefitSlides.length - 1) updateUI(currentIndex + 1); });
+            prevButton.addEventListener('click', () => { if (currentIndex > 0) updateUI(currentIndex - 1); });
+            dotsContainer.addEventListener('click', e => {
+                const targetDot = e.target.closest('button');
+                if (!targetDot) return;
+                const targetIndex = dots.findIndex(dot => dot === targetDot);
+                updateUI(targetIndex);
+            });
+            updateUI(0);
+            window.addEventListener('resize', () => { if (benefitSlides.length > 0) { slideWidth = benefitSlides[0].getBoundingClientRect().width; setSlidePosition(); } });
+        }
+
+        // --- COUNTDOWN TIMER LOGIC ---
+        const countdownContainer = document.getElementById('countdown');
+        if (countdownContainer) {
+            let endDate = new Date();
+            endDate.setDate(endDate.getDate() + 3);
+            const updateTimer = () => {
+                const distance = endDate - new Date().getTime();
+                if (distance < 0) {
+                    countdownContainer.innerHTML = `<div class="text-2xl font-bold">Offer Expired!</div>`;
+                    clearInterval(timerInterval);
+                    return;
+                }
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                countdownContainer.innerHTML = `
+                    <div class="text-center"><div class="text-4xl md:text-6xl font-extrabold">${String(days).padStart(2, '0')}</div><div class="text-sm uppercase tracking-wider text-inherit opacity-80">Days</div></div>
+                    <div class="text-center"><div class="text-4xl md:text-6xl font-extrabold">${String(hours).padStart(2, '0')}</div><div class="text-sm uppercase tracking-wider text-inherit opacity-80">Hours</div></div>
+                    <div class="text-center"><div class="text-4xl md:text-6xl font-extrabold">${String(minutes).padStart(2, '0')}</div><div class="text-sm uppercase tracking-wider text-inherit opacity-80">Minutes</div></div>
+                    <div class="text-center"><div class="text-4xl md:text-6xl font-extrabold">${String(seconds).padStart(2, '0')}</div><div class="text-sm uppercase tracking-wider text-inherit opacity-80">Seconds</div></div>
+                `;
+            };
+            const timerInterval = setInterval(updateTimer, 1000);
+            updateTimer();
+        }
+
+        // --- SCROLL ANIMATION LOGIC ---
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        animatedElements.forEach(el => observer.observe(el));
+        
+        // --- AI GENERATOR LOGIC (GEMINI API) ---
+        const generateBtn = document.getElementById('generate-plan-btn');
+        const promptInput = document.getElementById('ai-prompt');
+        const resultDiv = document.getElementById('ai-result');
+
+        generateBtn.addEventListener('click', async () => {
+            const userPrompt = promptInput.value;
+            if (!userPrompt) {
+                resultDiv.innerHTML = "<div>Please enter your learning goal first.</div>";
+                return;
+            }
+
+            resultDiv.innerHTML = "<div>Generating your personalized plan...</div>";
+            generateBtn.disabled = true;
+            generateBtn.innerText = "Generating...";
+
+            const systemPrompt = "You are an expert curriculum designer for an English language course called Englishin. A potential student has the following goal. Create a concise, sample 1-week mini learning plan for them. The plan should be encouraging and highlight activities like 'Practice with an Englishin native tutor', 'Join a community discussion on our platform', and 'Use our interactive exercises'. Format the output as a simple unordered list using markdown. Keep it short and easy to read.";
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Student Goal: "${userPrompt}"` }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    let text = candidate.content.parts[0].text;
+                    let htmlList = '<ul>' + text.trim().split('\n').map(line => `<li>${line.replace(/^\* |- /,'')}</li>`).join('') + '</ul>';
+                    resultDiv.innerHTML = `<div>Here is a sample plan to get you started:</div>${htmlList}`;
+                } else {
+                     throw new Error("No content received from API.");
+                }
+
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                resultDiv.innerHTML = "<div>Sorry, we couldn't generate a plan at this moment. Please try again later.</div>";
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.innerText = "Generate My Plan";
+            }
+        });
+    });
+    </script>
+</body>
+</html>
+
